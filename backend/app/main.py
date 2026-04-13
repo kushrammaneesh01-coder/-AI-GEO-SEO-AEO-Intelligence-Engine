@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import engine, Base
-from app.routers import keywords, clusters, briefs, export
+from app.routers import keywords, clusters, briefs, export, research
 from app.models import Keyword, Cluster, ContentBrief  # noqa: ensure models registered
 from app.schemas import StatsResponse
 from sqlalchemy import func
@@ -17,7 +17,7 @@ Base.metadata.create_all(bind=engine)
 # ─── App ─────────────────────────────────────────────────────────────────────
 app = FastAPI(
     title="AI SEO Platform API",
-    description="GEO + SEO + AEO content intelligence engine — MVP",
+    description="GEO + SEO + AEO content intelligence engine — powered by Gemini AI + SERP scraping",
     version="1.0.0",
     docs_url="/docs",
     redoc_url="/redoc",
@@ -37,6 +37,7 @@ app.include_router(keywords.router, prefix="/api")
 app.include_router(clusters.router, prefix="/api")
 app.include_router(briefs.router,   prefix="/api")
 app.include_router(export.router,   prefix="/api")
+app.include_router(research.router, prefix="/api")
 
 
 # ─── Health / Stats ──────────────────────────────────────────────────────────

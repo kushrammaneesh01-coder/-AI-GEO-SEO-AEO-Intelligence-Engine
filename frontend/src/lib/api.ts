@@ -75,6 +75,20 @@ export interface Stats {
   top_country: string;
 }
 
+export interface ResearchResult {
+  keyword_text: string;
+  country: string;
+  monthly_volume: number;
+  keyword_difficulty: number;
+  search_intent: string;
+  opportunity_score: number;
+  paa_questions: string[];
+  related_searches: string[];
+  serp_features: string[];
+  suggestions: string[];
+  saved: boolean;
+}
+
 // ─── API Calls ────────────────────────────────────────────────────────────────
 
 export const api = {
@@ -94,8 +108,17 @@ export const api = {
   briefs: {
     list: ()                        => apiFetch<ContentBrief[]>("/api/briefs"),
     get:  (id: number)              => apiFetch<ContentBrief>(`/api/briefs/${id}`),
-    generate: (clusterId: number)   => apiFetch<ContentBrief>(`/api/briefs/generate/${clusterId}`, { method: "POST" }),
-    generateAll: ()                 => apiFetch<ContentBrief[]>("/api/briefs/generate-all", { method: "POST" }),
+    generate: (cid: number, ai = false)  => apiFetch<ContentBrief>(`/api/briefs/generate/${cid}?use_ai=${ai}`, { method: "POST" }),
+    generateAll: (ai = false)            => apiFetch<ContentBrief[]>(`/api/briefs/generate-all?use_ai=${ai}`, { method: "POST" }),
+  },
+  research: {
+    bulk: (keywords: string[], country = "USA") =>
+      apiFetch<ResearchResult[]>("/api/research", {
+        method: "POST",
+        body: JSON.stringify({ keywords, country, auto_save: true }),
+      }),
+    single: (keyword: string, country = "USA") =>
+      apiFetch<ResearchResult>(`/api/research/single?keyword=${encodeURIComponent(keyword)}&country=${country}`, { method: "POST" }),
   },
   export: {
     json: () => `${BASE}/api/export/json`,

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 
 const NAV = [
   { href: "/",          icon: "⚡", label: "Dashboard"  },
+  { href: "/research",  icon: "🔍", label: "Research"   },
   { href: "/keywords",  icon: "🔑", label: "Keywords"   },
   { href: "/clusters",  icon: "🗂️", label: "Clusters"   },
   { href: "/briefs",    icon: "📝", label: "Briefs"     },
@@ -49,7 +50,7 @@ export default function Sidebar() {
 
       {/* Footer */}
       <div className="px-6 py-4 border-t border-white/10">
-        <p className="text-xs text-slate-600">MVP v1.0 · Local Mode</p>
+        <p className="text-xs text-slate-600">v2.0 · Gemini AI + SERP</p>
       </div>
     </aside>
   );

@@ -8,6 +8,7 @@ export default function BriefsPage() {
   const [selected, setSelected] = useState<ContentBrief | null>(null);
   const [loading,  setLoading]  = useState(true);
   const [busy,     setBusy]     = useState(false);
+  const [useAI,    setUseAI]    = useState(true);
   const [msg,      setMsg]      = useState("");
 
   const flash = (m: string) => { setMsg(m); setTimeout(() => setMsg(""), 4000); };
@@ -21,7 +22,7 @@ export default function BriefsPage() {
   const handleGenerateAll = async () => {
     setBusy(true);
     try {
-      const res = await api.briefs.generateAll();
+      const res = await api.briefs.generateAll(useAI);
       setBriefs(res);
       flash(`✅ Generated ${res.length} briefs`);
     } catch (e: any) { flash(`❌ ${e.message}`); }
@@ -31,7 +32,7 @@ export default function BriefsPage() {
   const handleGenerateOne = async (clusterId: number) => {
     setBusy(true);
     try {
-      const b = await api.briefs.generate(clusterId);
+      const b = await api.briefs.generate(clusterId, useAI);
       setBriefs(prev => {
         const filtered = prev.filter(x => x.cluster_id !== clusterId);
         return [b, ...filtered];
@@ -49,14 +50,27 @@ export default function BriefsPage() {
           <h1 className="text-2xl font-bold text-white">Content Briefs</h1>
           <p className="text-slate-500 text-sm mt-1">{briefs.length} briefs generated</p>
         </div>
-        <button onClick={handleGenerateAll} className="btn-primary" disabled={busy || clusters.length === 0}>
-          {busy ? (
-            <span className="flex items-center gap-2">
-              <span className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              Generating…
-            </span>
-          ) : "📝 Generate All Briefs"}
-        </button>
+        <div className="flex items-center gap-3">
+          {/* AI Toggle */}
+          <label className="flex items-center gap-2 cursor-pointer">
+            <span className="text-xs text-slate-400">{useAI ? "🤖 Gemini AI" : "📄 Template"}</span>
+            <div className={`relative w-10 h-5 rounded-full transition-colors ${
+              useAI ? "bg-indigo-500" : "bg-white/10"
+            }`} onClick={() => setUseAI(!useAI)}>
+              <div className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-transform ${
+                useAI ? "translate-x-5" : "translate-x-0.5"
+              }`} />
+            </div>
+          </label>
+          <button onClick={handleGenerateAll} className="btn-primary" disabled={busy || clusters.length === 0}>
+            {busy ? (
+              <span className="flex items-center gap-2">
+                <span className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                {useAI ? "AI Generating…" : "Generating…"}
+              </span>
+            ) : useAI ? "🤖 AI Generate All" : "📝 Generate All Briefs"}
+          </button>
+        </div>
       </div>
 
       {msg && <div className="glass px-4 py-3 text-sm text-slate-200">{msg}</div>}
