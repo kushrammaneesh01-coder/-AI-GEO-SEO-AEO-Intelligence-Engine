@@ -25,7 +25,10 @@ export default function BriefsPage() {
       const res = await api.briefs.generateAll(useAI);
       setBriefs(res);
       flash(`✅ Generated ${res.length} briefs`);
-    } catch (e: any) { flash(`❌ ${e.message}`); }
+    } catch (e) {
+      const error = e as Error;
+      flash(`❌ ${error.message}`);
+    }
     finally { setBusy(false); }
   };
 
@@ -39,7 +42,10 @@ export default function BriefsPage() {
       });
       setSelected(b);
       flash("✅ Brief generated");
-    } catch (e: any) { flash(`❌ ${e.message}`); }
+    } catch (e) {
+      const error = e as Error;
+      flash(`❌ ${error.message}`);
+    }
     finally { setBusy(false); }
   };
 

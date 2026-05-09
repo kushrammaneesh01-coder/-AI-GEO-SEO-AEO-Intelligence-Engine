@@ -30,7 +30,10 @@ export default function ResearchPage() {
       setResults(res);
       if (res.length > 0) setSelected(res[0]);
       flash(`✅ Researched ${res.length} keywords — saved to DB`);
-    } catch (e: any) { flash(`❌ ${e.message}`); }
+    } catch (e) {
+      const error = e as Error;
+      flash(`❌ ${error.message}`);
+    }
     finally { setLoading(false); }
   };
 
