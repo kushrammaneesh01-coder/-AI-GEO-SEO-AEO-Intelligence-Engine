@@ -2,13 +2,6 @@
 import { useEffect, useState } from "react";
 import { api, Cluster } from "@/lib/api";
 
-const INTENT_COLOR: Record<string, string> = {
-  Informational: "text-indigo-400",
-  Commercial:    "text-amber-400",
-  Transactional: "text-emerald-400",
-  Navigational:  "text-red-400",
-};
-
 export default function ClustersPage() {
   const [clusters, setClusters] = useState<Cluster[]>([]);
   const [loading, setLoading]   = useState(true);
@@ -26,7 +19,10 @@ export default function ClustersPage() {
       const res = await api.clusters.generate();
       setClusters(res);
       flash(`✅ Generated ${res.length} clusters`);
-    } catch (e: any) { flash(`❌ ${e.message}`); }
+    } catch (e) {
+      const error = e as Error;
+      flash(`❌ ${error.message}`);
+    }
     finally { setRunning(false); }
   };
 
@@ -57,7 +53,7 @@ export default function ClustersPage() {
         <div className="glass p-10 text-center">
           <p className="text-4xl mb-3">🗂️</p>
           <p className="text-slate-400 font-medium">No clusters yet</p>
-          <p className="text-slate-600 text-sm mt-1">Add keywords first, then click "Run Clustering".</p>
+          <p className="text-slate-600 text-sm mt-1">Add keywords first, then click &quot;Run Clustering&quot;.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">

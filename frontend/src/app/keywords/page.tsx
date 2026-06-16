@@ -42,7 +42,10 @@ export default function KeywordsPage() {
       setForm({ keyword_text: "", country: "USA", monthly_volume: "", keyword_difficulty: "", cpc: "" });
       flash("✅ Keyword added");
       load();
-    } catch (e: any) { flash(`❌ ${e.message}`); }
+    } catch (e) {
+      const error = e as Error;
+      flash(`❌ ${error.message}`);
+    }
     finally { setBusy(false); }
   };
 
